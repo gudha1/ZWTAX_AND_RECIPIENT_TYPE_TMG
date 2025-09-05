@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_TableForWtaxAndReci_S'
+define service ZUI_TABLEFORWTAXANDRECI {
+  expose ZI_TABLEFORWTAXANDRECI_S as TableForWtaxAndRAll;
+  expose ZI_TABLEFORWTAXANDRECI as TableForWtaxAndReci;
+}

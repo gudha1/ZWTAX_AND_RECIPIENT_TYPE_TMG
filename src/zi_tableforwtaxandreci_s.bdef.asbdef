@@ -1,0 +1,93 @@
+managed with additional save implementation in class ZBP_I_TABLEFORWTAXANDRECI_S unique;
+strict;
+with draft;
+define behavior for ZI_TableForWtaxAndReci_S alias TableForWtaxAndRAll
+draft table ZWT_AN_RE_T_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit with additional implementation;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _TableForWtaxAndReci { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; }
+
+  side effects {
+    action SelectCustomizingTransptReq affects $self;
+  }
+  }
+
+define behavior for ZI_TableForWtaxAndReci alias TableForWtaxAndReci ##UNMAPPED_FIELD
+persistent table ZWT_AN_RE_TY_TAB
+draft table ZWT_AN_RE_TY__D
+etag master Locallastchangedat
+lock dependent by _TableForWtaxAndRAll
+authorization dependent by _TableForWtaxAndRAll
+
+{
+  field ( mandatory : create )
+   WithholdingTaxType,
+   RecipientType;
+
+  field ( readonly )
+   SingletonID,
+   Localcreatedby,
+   Localcreatedat,
+   Locallastchangedby,
+   Locallastchangedat,
+   Lastchangedat;
+
+  field ( readonly : update )
+   WithholdingTaxType,
+   RecipientType;
+
+  field ( notrigger )
+   SingletonID,
+   Localcreatedby,
+   Localcreatedat,
+   Locallastchangedby,
+   Locallastchangedat,
+   Lastchangedat;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZWT_AN_RE_TY_TAB
+  {
+    WithholdingTaxType = WITHHOLDING_TAX_TYPE;
+    RecipientType = RECIPIENT_TYPE;
+    Text_000 = TEXT;
+    Localcreatedby = LOCALCREATEDBY;
+    Localcreatedat = LOCALCREATEDAT;
+    Locallastchangedby = LOCALLASTCHANGEDBY;
+    Locallastchangedat = LOCALLASTCHANGEDAT;
+    Lastchangedat = LASTCHANGEDAT;
+  }
+
+  association _TableForWtaxAndRAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

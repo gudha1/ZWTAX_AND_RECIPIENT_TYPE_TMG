@@ -1,0 +1,47 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'TableForWtaxAndReci', 
+    typeNamePlural: 'TableForWtaxAndRecis', 
+    title: {
+      type: #STANDARD, 
+      label: 'Table For Wtax And Recipient Type', 
+      value: 'WithholdingTaxType'
+    }
+  }
+}
+annotate view ZI_TableForWtaxAndReci with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_TableForWtaxAndReci', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Table For Wtax And Recipient Type', 
+    position: 1 
+  } ]
+  WithholdingTaxType;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  RecipientType;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'Text_000'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'Text_000'
+  } ]
+  Text_000;
+}
